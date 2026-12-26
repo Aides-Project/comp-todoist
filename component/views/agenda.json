@@ -1,0 +1,1042 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.agenda.name",
+  "accessibility": "@l10n:view.agenda.name",
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": "string",
+        "format": "resource",
+        "title": "@l10n:field.resource"
+      }
+    },
+    "required": [
+      "resource"
+    ],
+    "additionalProperties": false
+  },
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "chat": [
+    {
+      "mode": "entry"
+    }
+  ],
+  "state": {
+    "period": "project",
+    "search": "",
+    "label": "",
+    "section": "",
+    "page": "1",
+    "task": "",
+    "filters": false,
+    "new_title": "",
+    "new_notes": "",
+    "new_priority": "keep",
+    "new_labels": "",
+    "new_schedule": "keep",
+    "new_due": "",
+    "new_language": "en",
+    "new_section": "",
+    "new_parent": "",
+    "edit_title": "",
+    "edit_notes": "",
+    "edit_priority": "keep",
+    "edit_labels": "",
+    "edit_schedule": "keep",
+    "edit_due": "",
+    "edit_language": "en",
+    "editForm": false,
+    "destination": "",
+    "targetSection": "",
+    "moveForm": false,
+    "message": "",
+    "commentsForm": false
+  },
+  "dataSources": [
+    {
+      "id": "tasks",
+      "operation": "tasks",
+      "name": "@l10n:action.tasks",
+      "input": {
+        "resource": "$state.resource",
+        "period": "$state.period",
+        "search": "$state.search",
+        "label": "$state.label",
+        "section": "$state.section",
+        "page": "$state.page",
+        "task": "$state.task"
+      }
+    },
+    {
+      "id": "sections",
+      "operation": "sections",
+      "name": "@l10n:action.sections",
+      "input": {
+        "resource": "$state.resource"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "detail",
+      "operation": "detail",
+      "name": "@l10n:action.detail",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$row.id"
+      }
+    },
+    {
+      "id": "comments",
+      "operation": "comments",
+      "name": "@l10n:action.comments",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$row.id"
+      }
+    },
+    {
+      "id": "create",
+      "operation": "create",
+      "name": "@l10n:action.create",
+      "input": {
+        "resource": "$state.resource",
+        "projectVersion": "$data.tasks.projectVersion",
+        "title": "$state.new_title",
+        "notes": "$state.new_notes",
+        "priority": "$state.new_priority",
+        "labels": "$state.new_labels",
+        "schedule": "$state.new_schedule",
+        "due": "$state.new_due",
+        "language": "$state.new_language",
+        "section": "$state.new_section",
+        "parent": "$state.new_parent"
+      }
+    },
+    {
+      "id": "edit",
+      "operation": "edit",
+      "name": "@l10n:action.edit",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$row.id",
+        "version": "$row.version",
+        "previous": "$row.title",
+        "title": "$state.edit_title",
+        "notes": "$state.edit_notes",
+        "priority": "$state.edit_priority",
+        "labels": "$state.edit_labels",
+        "schedule": "$state.edit_schedule",
+        "due": "$state.edit_due",
+        "language": "$state.edit_language"
+      }
+    },
+    {
+      "id": "move",
+      "operation": "move",
+      "name": "@l10n:action.move",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$row.id",
+        "version": "$row.version",
+        "previous": "$row.title",
+        "destination": "$state.destination",
+        "section": "$state.targetSection"
+      }
+    },
+    {
+      "id": "close",
+      "operation": "close",
+      "name": "@l10n:action.close",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$row.id",
+        "version": "$row.version",
+        "previous": "$row.title"
+      }
+    },
+    {
+      "id": "reopen",
+      "operation": "reopen",
+      "name": "@l10n:action.reopen",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$row.id",
+        "version": "$row.version",
+        "previous": "$row.title"
+      }
+    },
+    {
+      "id": "comment",
+      "operation": "comment",
+      "name": "@l10n:action.comment",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$row.id",
+        "version": "$row.version",
+        "previous": "$row.title",
+        "message": "$state.message"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:field.resource",
+      "id": "resource"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "tag",
+          "source": "tasks",
+          "fields": [
+            "project"
+          ],
+          "columns": {
+            "project": {
+              "label": "@l10n:field.project"
+            }
+          }
+        },
+        {
+          "type": "tag",
+          "source": "tasks",
+          "fields": [
+            "resource"
+          ],
+          "columns": {
+            "resource": {
+              "label": "@l10n:field.resource"
+            }
+          }
+        },
+        {
+          "type": "tag",
+          "source": "tasks",
+          "fields": [
+            "timezone"
+          ],
+          "columns": {
+            "timezone": {
+              "label": "@l10n:field.timezone"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "segmented",
+      "id": "period",
+      "title": "@l10n:field.period",
+      "options": [
+        "project",
+        "today",
+        "upcoming"
+      ],
+      "optionLabels": [
+        "@l10n:option.project",
+        "@l10n:option.today",
+        "@l10n:option.upcoming"
+      ]
+    },
+    {
+      "type": "search",
+      "id": "search",
+      "title": "@l10n:field.search"
+    },
+    {
+      "type": "toggle",
+      "id": "filters",
+      "title": "@l10n:field.filters"
+    },
+    {
+      "type": "stack",
+      "visibleWhen": "filters",
+      "children": [
+        {
+          "type": "input",
+          "id": "label",
+          "title": "@l10n:field.label"
+        },
+        {
+          "type": "input",
+          "id": "section",
+          "title": "@l10n:field.section"
+        },
+        {
+          "type": "input",
+          "id": "page",
+          "title": "@l10n:field.page"
+        },
+        {
+          "type": "search",
+          "id": "task",
+          "title": "@l10n:field.task"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:task.help"
+        },
+        {
+          "type": "table",
+          "source": "sections",
+          "title": "@l10n:action.sections",
+          "fields": [
+            "title",
+            "id"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:field.title"
+            },
+            "id": {
+              "label": "@l10n:field.id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:new",
+      "children": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.project"
+            },
+            {
+              "type": "text",
+              "source": "tasks",
+              "fields": [
+                "project"
+              ],
+              "columns": {
+                "project": {
+                  "label": "@l10n:field.project"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.resource"
+            },
+            {
+              "type": "text",
+              "source": "tasks",
+              "fields": [
+                "resource"
+              ],
+              "columns": {
+                "resource": {
+                  "label": "@l10n:field.resource"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "id": "new_title",
+          "title": "@l10n:field.title",
+          "required": true
+        },
+        {
+          "type": "multiline",
+          "id": "new_notes",
+          "title": "@l10n:field.notes"
+        },
+        {
+          "type": "picker",
+          "id": "new_priority",
+          "title": "@l10n:field.priority",
+          "options": [
+            "keep",
+            "P1",
+            "P2",
+            "P3",
+            "P4"
+          ],
+          "optionLabels": [
+            "@l10n:option.keep",
+            "@l10n:option.P1",
+            "@l10n:option.P2",
+            "@l10n:option.P3",
+            "@l10n:option.P4"
+          ]
+        },
+        {
+          "type": "input",
+          "id": "new_labels",
+          "title": "@l10n:field.labels"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:labels.help"
+        },
+        {
+          "type": "picker",
+          "id": "new_schedule",
+          "title": "@l10n:field.schedule",
+          "options": [
+            "keep",
+            "day",
+            "time",
+            "repeat"
+          ],
+          "optionLabels": [
+            "@l10n:option.keep",
+            "@l10n:option.day",
+            "@l10n:option.time",
+            "@l10n:option.repeat"
+          ]
+        },
+        {
+          "type": "input",
+          "id": "new_due",
+          "title": "@l10n:field.due"
+        },
+        {
+          "type": "picker",
+          "id": "new_language",
+          "title": "@l10n:field.language",
+          "options": [
+            "en",
+            "zh"
+          ],
+          "optionLabels": [
+            "@l10n:option.en",
+            "@l10n:option.zh"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "@l10n:schedule.help"
+        },
+        {
+          "type": "input",
+          "id": "new_section",
+          "title": "@l10n:field.section"
+        },
+        {
+          "type": "input",
+          "id": "new_parent",
+          "title": "@l10n:field.parent"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:safety"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.create",
+          "action": "create"
+        },
+        {
+          "type": "result",
+          "action": "create",
+          "itemsKey": "items",
+          "title": "@l10n:action.create",
+          "fields": [
+            "title",
+            "priority",
+            "due",
+            "rule",
+            "done",
+            "id"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:field.title"
+            },
+            "priority": {
+              "label": "@l10n:field.priority"
+            },
+            "due": {
+              "label": "@l10n:field.due"
+            },
+            "rule": {
+              "label": "@l10n:field.rule"
+            },
+            "done": {
+              "label": "@l10n:field.done"
+            },
+            "id": {
+              "label": "@l10n:field.id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.status"
+        },
+        {
+          "type": "text",
+          "source": "tasks",
+          "fields": [
+            "status"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:field.status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.asOf"
+        },
+        {
+          "type": "text",
+          "source": "tasks",
+          "fields": [
+            "asOf"
+          ],
+          "columns": {
+            "asOf": {
+              "label": "@l10n:field.asOf",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.next"
+        },
+        {
+          "type": "text",
+          "source": "tasks",
+          "fields": [
+            "next"
+          ],
+          "columns": {
+            "next": {
+              "label": "@l10n:field.next"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.retryAfter"
+        },
+        {
+          "type": "text",
+          "source": "tasks",
+          "fields": [
+            "retryAfter"
+          ],
+          "columns": {
+            "retryAfter": {
+              "label": "@l10n:field.retryAfter"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:status.help"
+    },
+    {
+      "type": "table",
+      "source": "tasks",
+      "title": "@l10n:action.tasks",
+      "fields": [
+        "title",
+        "priority",
+        "due",
+        "zone",
+        "rule",
+        "labels",
+        "notes",
+        "section",
+        "parent",
+        "done",
+        "updated",
+        "id"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "priority": {
+          "label": "@l10n:field.priority"
+        },
+        "due": {
+          "label": "@l10n:field.due"
+        },
+        "zone": {
+          "label": "@l10n:field.zone",
+          "detail": true
+        },
+        "rule": {
+          "label": "@l10n:field.rule",
+          "detail": true
+        },
+        "labels": {
+          "label": "@l10n:field.labels",
+          "detail": true
+        },
+        "notes": {
+          "label": "@l10n:field.notes",
+          "detail": true
+        },
+        "section": {
+          "label": "@l10n:field.section",
+          "detail": true
+        },
+        "parent": {
+          "label": "@l10n:field.parent",
+          "detail": true
+        },
+        "done": {
+          "label": "@l10n:field.done",
+          "detail": true
+        },
+        "updated": {
+          "label": "@l10n:field.updated",
+          "detail": true,
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "id": {
+          "label": "@l10n:field.id",
+          "detail": true
+        }
+      },
+      "children": [
+        {
+          "type": "button",
+          "title": "@l10n:action.detail",
+          "action": "detail"
+        },
+        {
+          "type": "result",
+          "action": "detail",
+          "itemsKey": "items",
+          "title": "@l10n:action.detail",
+          "fields": [
+            "title",
+            "notes",
+            "priority",
+            "due",
+            "zone",
+            "rule",
+            "labels",
+            "updated",
+            "id"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:field.title"
+            },
+            "notes": {
+              "label": "@l10n:field.notes"
+            },
+            "priority": {
+              "label": "@l10n:field.priority"
+            },
+            "due": {
+              "label": "@l10n:field.due"
+            },
+            "zone": {
+              "label": "@l10n:field.zone"
+            },
+            "rule": {
+              "label": "@l10n:field.rule"
+            },
+            "labels": {
+              "label": "@l10n:field.labels"
+            },
+            "updated": {
+              "label": "@l10n:field.updated",
+              "format": "dateTime",
+              "timeZone": "local"
+            },
+            "id": {
+              "label": "@l10n:field.id"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "@l10n:safety"
+        },
+        {
+          "type": "toggle",
+          "id": "editForm",
+          "title": "@l10n:field.editForm"
+        },
+        {
+          "type": "stack",
+          "visibleWhen": "editForm",
+          "children": [
+            {
+              "type": "input",
+              "id": "edit_title",
+              "title": "@l10n:field.title"
+            },
+            {
+              "type": "multiline",
+              "id": "edit_notes",
+              "title": "@l10n:field.notes"
+            },
+            {
+              "type": "picker",
+              "id": "edit_priority",
+              "title": "@l10n:field.priority",
+              "options": [
+                "keep",
+                "P1",
+                "P2",
+                "P3",
+                "P4"
+              ],
+              "optionLabels": [
+                "@l10n:option.keep",
+                "@l10n:option.P1",
+                "@l10n:option.P2",
+                "@l10n:option.P3",
+                "@l10n:option.P4"
+              ]
+            },
+            {
+              "type": "input",
+              "id": "edit_labels",
+              "title": "@l10n:field.labels"
+            },
+            {
+              "type": "text",
+              "text": "@l10n:labels.help"
+            },
+            {
+              "type": "picker",
+              "id": "edit_schedule",
+              "title": "@l10n:field.schedule",
+              "options": [
+                "keep",
+                "day",
+                "time",
+                "repeat"
+              ],
+              "optionLabels": [
+                "@l10n:option.keep",
+                "@l10n:option.day",
+                "@l10n:option.time",
+                "@l10n:option.repeat"
+              ]
+            },
+            {
+              "type": "input",
+              "id": "edit_due",
+              "title": "@l10n:field.due"
+            },
+            {
+              "type": "picker",
+              "id": "edit_language",
+              "title": "@l10n:field.language",
+              "options": [
+                "en",
+                "zh"
+              ],
+              "optionLabels": [
+                "@l10n:option.en",
+                "@l10n:option.zh"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "@l10n:schedule.help"
+            },
+            {
+              "type": "button",
+              "title": "@l10n:action.edit",
+              "action": "edit"
+            },
+            {
+              "type": "result",
+              "action": "edit",
+              "itemsKey": "items",
+              "title": "@l10n:action.edit",
+              "fields": [
+                "title",
+                "priority",
+                "due",
+                "rule",
+                "done",
+                "id"
+              ],
+              "columns": {
+                "title": {
+                  "label": "@l10n:field.title"
+                },
+                "priority": {
+                  "label": "@l10n:field.priority"
+                },
+                "due": {
+                  "label": "@l10n:field.due"
+                },
+                "rule": {
+                  "label": "@l10n:field.rule"
+                },
+                "done": {
+                  "label": "@l10n:field.done"
+                },
+                "id": {
+                  "label": "@l10n:field.id"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "id": "moveForm",
+          "title": "@l10n:field.moveForm"
+        },
+        {
+          "type": "stack",
+          "visibleWhen": "moveForm",
+          "children": [
+            {
+              "type": "input",
+              "id": "destination",
+              "title": "@l10n:field.destination"
+            },
+            {
+              "type": "input",
+              "id": "targetSection",
+              "title": "@l10n:field.targetSection"
+            },
+            {
+              "type": "text",
+              "text": "@l10n:move.help"
+            },
+            {
+              "type": "button",
+              "title": "@l10n:action.move",
+              "action": "move"
+            },
+            {
+              "type": "result",
+              "action": "move",
+              "itemsKey": "items",
+              "title": "@l10n:action.move",
+              "fields": [
+                "title",
+                "priority",
+                "due",
+                "rule",
+                "done",
+                "id"
+              ],
+              "columns": {
+                "title": {
+                  "label": "@l10n:field.title"
+                },
+                "priority": {
+                  "label": "@l10n:field.priority"
+                },
+                "due": {
+                  "label": "@l10n:field.due"
+                },
+                "rule": {
+                  "label": "@l10n:field.rule"
+                },
+                "done": {
+                  "label": "@l10n:field.done"
+                },
+                "id": {
+                  "label": "@l10n:field.id"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "id": "commentsForm",
+          "title": "@l10n:field.commentsForm"
+        },
+        {
+          "type": "stack",
+          "visibleWhen": "commentsForm",
+          "children": [
+            {
+              "type": "button",
+              "title": "@l10n:action.comments",
+              "action": "comments"
+            },
+            {
+              "type": "result",
+              "action": "comments",
+              "itemsKey": "items",
+              "title": "@l10n:action.comments",
+              "fields": [
+                "title",
+                "posted"
+              ],
+              "columns": {
+                "title": {
+                  "label": "@l10n:field.title"
+                },
+                "posted": {
+                  "label": "@l10n:field.posted",
+                  "format": "dateTime",
+                  "timeZone": "local"
+                }
+              }
+            },
+            {
+              "type": "multiline",
+              "id": "message",
+              "title": "@l10n:field.message"
+            },
+            {
+              "type": "button",
+              "title": "@l10n:action.comment",
+              "action": "comment"
+            },
+            {
+              "type": "result",
+              "action": "comment",
+              "itemsKey": "items",
+              "title": "@l10n:action.comment",
+              "fields": [
+                "title",
+                "comment"
+              ],
+              "columns": {
+                "title": {
+                  "label": "@l10n:field.title"
+                },
+                "comment": {
+                  "label": "@l10n:field.comment"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "@l10n:actions.help"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "title": "@l10n:action.close",
+              "action": "close"
+            },
+            {
+              "type": "button",
+              "title": "@l10n:action.reopen",
+              "action": "reopen"
+            }
+          ]
+        },
+        {
+          "type": "result",
+          "action": "close",
+          "itemsKey": "items",
+          "title": "@l10n:action.close",
+          "fields": [
+            "title",
+            "priority",
+            "due",
+            "rule",
+            "done",
+            "id"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:field.title"
+            },
+            "priority": {
+              "label": "@l10n:field.priority"
+            },
+            "due": {
+              "label": "@l10n:field.due"
+            },
+            "rule": {
+              "label": "@l10n:field.rule"
+            },
+            "done": {
+              "label": "@l10n:field.done"
+            },
+            "id": {
+              "label": "@l10n:field.id"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "reopen",
+          "itemsKey": "items",
+          "title": "@l10n:action.reopen",
+          "fields": [
+            "title",
+            "priority",
+            "due",
+            "rule",
+            "done",
+            "id"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:field.title"
+            },
+            "priority": {
+              "label": "@l10n:field.priority"
+            },
+            "due": {
+              "label": "@l10n:field.due"
+            },
+            "rule": {
+              "label": "@l10n:field.rule"
+            },
+            "done": {
+              "label": "@l10n:field.done"
+            },
+            "id": {
+              "label": "@l10n:field.id"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

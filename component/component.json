@@ -43,5 +43,25 @@
         "把论文项目中周五前到期的三项任务排个顺序。"
       ]
     }
+  ],
+  "views": [
+    {
+      "id": "agenda",
+      "name": "Todoist projects",
+      "entry": "views/agenda.json",
+      "requires": [
+        "connector:todoist"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "today",
+      "name": "Today and overdue",
+      "entry": "widgets/today.json",
+      "requires": [
+        "connector:todoist"
+      ]
+    }
   ]
 }
