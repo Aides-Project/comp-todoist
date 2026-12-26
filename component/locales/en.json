@@ -2,6 +2,7 @@
   "component.name": "Todoist",
   "component.description": "Plan Todoist tasks by project, label and recurrence.",
   "connector.todoist.name": "Todoist",
+  "connector.todoist.resourceHint": "In Todoist, copy the project link. Enter only the project ID at the end of the link, one per line. Keep the original case. To move tasks, include both the source and destination project IDs.",
   "skill.todoist.name": "Plan Todoist work",
   "view.agenda.name": "Todoist projects",
   "widget.today.name": "Today and overdue",

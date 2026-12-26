@@ -2,6 +2,7 @@
   "component.name": "Todoist",
   "component.description": "按项目、标签和重复规则安排 Todoist 任务。",
   "connector.todoist.name": "Todoist",
+  "connector.todoist.resourceHint": "在 Todoist 中复制项目链接，只填链接末尾的项目 ID。每行一个，保留原有大小写。要移动任务，请同时填写来源项目和目标项目的 ID。",
   "skill.todoist.name": "安排 Todoist 任务",
   "view.agenda.name": "Todoist 项目",
   "widget.today.name": "今天及逾期",
