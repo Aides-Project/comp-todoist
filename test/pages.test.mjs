@@ -11,6 +11,12 @@ function controls(nodes) {
   return nodes.flatMap(n=>[n,...controls(n.children??[])])
 }
 
+test('project setup covers link IDs and both sides of a move in both languages', () => {
+  const key='connector.todoist.resourceHint'
+  assert.match(en[key],/project link.*project ID.*source and destination/)
+  assert.match(zh[key],/项目链接.*项目 ID.*来源项目和目标项目/)
+})
+
 test('pages bind only the reviewed project and the widget never writes', () => {
   for (const panel of [page,widget]) {
     assert.deepEqual(panel.configuration.required,['resource'])
