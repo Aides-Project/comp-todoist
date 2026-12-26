@@ -1,0 +1,43 @@
+{
+  "tasks": {
+    "status": "ok",
+    "project": "Thesis",
+    "resource": "alpha",
+    "projectVersion": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "timezone": "Asia/Shanghai",
+    "asOf": "2026-12-25T10:00:00Z",
+    "next": "",
+    "items": [
+      {
+        "id": "paper",
+        "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "title": "Review citations",
+        "priority": "P1",
+        "labels": "reading",
+        "due": "2026-12-25",
+        "zone": "",
+        "rule": "every Friday",
+        "parent": "",
+        "section": "draft",
+        "done": false,
+        "updated": "2026-12-24T09:00:00Z",
+        "notes": "Check two sources."
+      }
+    ]
+  },
+  "sections": {
+    "status": "ok",
+    "project": "Thesis",
+    "resource": "alpha",
+    "projectVersion": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "timezone": "Asia/Shanghai",
+    "asOf": "2026-12-25T10:00:00Z",
+    "next": "",
+    "items": [
+      {
+        "id": "draft",
+        "title": "Draft"
+      }
+    ]
+  }
+}
