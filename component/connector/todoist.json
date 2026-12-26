@@ -1,0 +1,1728 @@
+{
+  "connections": [
+    {
+      "id": "todoist",
+      "origin": "https://api.todoist.com"
+    }
+  ],
+  "resources": [
+    {
+      "id": "project",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "tasks",
+      "name": "Find Todoist tasks",
+      "aliases": [
+        "查询 Todoist 任务"
+      ],
+      "description": "One project ID. Today and upcoming follow the account zone. A task ID overrides all filters. Continue with next as page. Partial may reflect the scan limit.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "format": "resource"
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "today",
+              "upcoming",
+              "project",
+              "agenda"
+            ]
+          },
+          "search": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 200
+          },
+          "label": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 128
+          },
+          "section": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 128
+          },
+          "page": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 3
+          },
+          "task": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "format": "resource"
+          },
+          "project": {
+            "type": "string"
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "title": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "P1",
+                    "P2",
+                    "P3",
+                    "P4"
+                  ]
+                },
+                "labels": {
+                  "type": "string"
+                },
+                "section": {
+                  "type": "string"
+                },
+                "parent": {
+                  "type": "string"
+                },
+                "due": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                },
+                "rule": {
+                  "type": "string"
+                },
+                "done": {
+                  "type": "boolean"
+                },
+                "updated": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "priority",
+                "due",
+                "zone"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "todoist",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent",
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "todoist"
+        }
+      }
+    },
+    {
+      "id": "sections",
+      "name": "List project sections",
+      "aliases": [
+        "列出项目分区"
+      ],
+      "description": "Read live sections in one selected project.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "format": "resource"
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "format": "resource"
+          },
+          "project": {
+            "type": "string"
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "todoist",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "todoist"
+        }
+      }
+    },
+    {
+      "id": "detail",
+      "name": "Check task details",
+      "aliases": [
+        "核对任务详情"
+      ],
+      "description": "Verify the task ID and project, including its current version and recurrence.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "resource",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "format": "resource"
+          },
+          "project": {
+            "type": "string"
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "title": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "P1",
+                    "P2",
+                    "P3",
+                    "P4"
+                  ]
+                },
+                "labels": {
+                  "type": "string"
+                },
+                "section": {
+                  "type": "string"
+                },
+                "parent": {
+                  "type": "string"
+                },
+                "due": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                },
+                "rule": {
+                  "type": "string"
+                },
+                "done": {
+                  "type": "boolean"
+                },
+                "updated": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "todoist",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "todoist"
+        }
+      }
+    },
+    {
+      "id": "comments",
+      "name": "Read task comments",
+      "aliases": [
+        "读取任务评论"
+      ],
+      "description": "Check up to 50 comments on this task without opening attachments.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "resource",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "format": "resource"
+          },
+          "project": {
+            "type": "string"
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string"
+                },
+                "posted": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "todoist",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "todoist"
+        }
+      }
+    },
+    {
+      "id": "create",
+      "name": "Create Todoist task",
+      "aliases": [
+        "新增 Todoist 任务"
+      ],
+      "description": "Create in the selected project, visible to collaborators. Verify with a separate read. Never repeat an uncertain submission.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "format": "resource"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4096
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "keep",
+              "P1",
+              "P2",
+              "P3",
+              "P4"
+            ]
+          },
+          "labels": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1500
+          },
+          "schedule": {
+            "type": "string",
+            "enum": [
+              "keep",
+              "day",
+              "time",
+              "repeat"
+            ]
+          },
+          "due": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 150
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh"
+            ]
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "section": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 128
+          },
+          "parent": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "resource",
+          "title",
+          "projectVersion"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "format": "resource"
+          },
+          "project": {
+            "type": "string"
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "title": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "P1",
+                    "P2",
+                    "P3",
+                    "P4"
+                  ]
+                },
+                "labels": {
+                  "type": "string"
+                },
+                "section": {
+                  "type": "string"
+                },
+                "parent": {
+                  "type": "string"
+                },
+                "due": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                },
+                "rule": {
+                  "type": "string"
+                },
+                "done": {
+                  "type": "boolean"
+                },
+                "updated": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "todoist",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "todoist"
+        }
+      }
+    },
+    {
+      "id": "edit",
+      "name": "Edit Todoist task",
+      "aliases": [
+        "修改 Todoist 任务"
+      ],
+      "description": "Update the observed version. Omitted fields stay unchanged. Labels replace the set, a dash clears it. A new due schedule replaces recurrence. Verification is non-atomic.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "title": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 500
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4096
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "keep",
+              "P1",
+              "P2",
+              "P3",
+              "P4"
+            ]
+          },
+          "labels": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1500
+          },
+          "schedule": {
+            "type": "string",
+            "enum": [
+              "keep",
+              "day",
+              "time",
+              "repeat"
+            ]
+          },
+          "due": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 150
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh"
+            ]
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "previous"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "format": "resource"
+          },
+          "project": {
+            "type": "string"
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "title": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "P1",
+                    "P2",
+                    "P3",
+                    "P4"
+                  ]
+                },
+                "labels": {
+                  "type": "string"
+                },
+                "section": {
+                  "type": "string"
+                },
+                "parent": {
+                  "type": "string"
+                },
+                "due": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                },
+                "rule": {
+                  "type": "string"
+                },
+                "done": {
+                  "type": "boolean"
+                },
+                "updated": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "todoist",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "todoist"
+        }
+      }
+    },
+    {
+      "id": "close",
+      "name": "Complete Todoist task",
+      "aliases": [
+        "完成 Todoist 任务"
+      ],
+      "description": "Complete this task and its subtasks or advance a recurring task. Verify the next occurrence.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "previous"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "format": "resource"
+          },
+          "project": {
+            "type": "string"
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "title": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "P1",
+                    "P2",
+                    "P3",
+                    "P4"
+                  ]
+                },
+                "labels": {
+                  "type": "string"
+                },
+                "section": {
+                  "type": "string"
+                },
+                "parent": {
+                  "type": "string"
+                },
+                "due": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                },
+                "rule": {
+                  "type": "string"
+                },
+                "done": {
+                  "type": "boolean"
+                },
+                "updated": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "todoist",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "todoist"
+        }
+      }
+    },
+    {
+      "id": "reopen",
+      "name": "Reopen Todoist task",
+      "aliases": [
+        "重新打开 Todoist 任务"
+      ],
+      "description": "Reopen the selected task. Todoist can restore ancestors and sections as well.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "previous"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "format": "resource"
+          },
+          "project": {
+            "type": "string"
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "title": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "P1",
+                    "P2",
+                    "P3",
+                    "P4"
+                  ]
+                },
+                "labels": {
+                  "type": "string"
+                },
+                "section": {
+                  "type": "string"
+                },
+                "parent": {
+                  "type": "string"
+                },
+                "due": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                },
+                "rule": {
+                  "type": "string"
+                },
+                "done": {
+                  "type": "boolean"
+                },
+                "updated": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "todoist",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "todoist"
+        }
+      }
+    },
+    {
+      "id": "move",
+      "name": "Move Todoist task",
+      "aliases": [
+        "移动 Todoist 任务"
+      ],
+      "description": "Move task and descendants to another authorized project. Destination collaborators may see comments and attachments.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "destination": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "section": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "previous",
+          "destination"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "format": "resource"
+          },
+          "project": {
+            "type": "string"
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "title": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "P1",
+                    "P2",
+                    "P3",
+                    "P4"
+                  ]
+                },
+                "labels": {
+                  "type": "string"
+                },
+                "section": {
+                  "type": "string"
+                },
+                "parent": {
+                  "type": "string"
+                },
+                "due": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                },
+                "rule": {
+                  "type": "string"
+                },
+                "done": {
+                  "type": "boolean"
+                },
+                "updated": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "todoist",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "todoist"
+        }
+      }
+    },
+    {
+      "id": "comment",
+      "name": "Post a task comment",
+      "aliases": [
+        "发表评论"
+      ],
+      "description": "Post one comment to the selected task. Project members may be notified.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "previous",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "format": "resource"
+          },
+          "project": {
+            "type": "string"
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "title": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "P1",
+                    "P2",
+                    "P3",
+                    "P4"
+                  ]
+                },
+                "labels": {
+                  "type": "string"
+                },
+                "section": {
+                  "type": "string"
+                },
+                "parent": {
+                  "type": "string"
+                },
+                "due": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                },
+                "rule": {
+                  "type": "string"
+                },
+                "done": {
+                  "type": "boolean"
+                },
+                "updated": {
+                  "type": "string"
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "todoist",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "todoist"
+        }
+      }
+    }
+  ]
+}

@@ -1,16 +1,47 @@
 {
   "schemaVersion": 1,
   "id": "todoist",
-  "name": "todoist",
+  "name": "Todoist",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
+  "minAidesVersion": "0.8.3",
   "description": "Plan Todoist tasks by project, label and recurrence.",
   "license": "MIT",
+  "keywords": [
+    "Todoist",
+    "tasks",
+    "priorities",
+    "project",
+    "recurring",
+    "待办",
+    "任务排序",
+    "项目分区",
+    "周期任务",
+    "截止时间"
+  ],
+  "connectors": [
+    {
+      "id": "todoist",
+      "name": "Todoist",
+      "entry": "connector/todoist.json"
+    }
+  ],
   "skills": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "todoist",
+      "name": "Plan Todoist work",
+      "entry": "skills/todoist/SKILL.md",
+      "requires": [
+        "connector:todoist"
+      ],
+      "aliases": [
+        "按截止时间排列任务",
+        "创建 Todoist 任务",
+        "调整 Todoist 优先级"
+      ],
+      "examples": [
+        "Rank three tasks due before Friday in my Thesis project.",
+        "把论文项目中周五前到期的三项任务排个顺序。"
+      ]
     }
   ]
 }

@@ -1,0 +1,149 @@
+[
+  {
+    "operation": "tasks",
+    "action": "read",
+    "scopes": [
+      "read"
+    ],
+    "callers": [
+      "view",
+      "agent",
+      "widget"
+    ],
+    "uses": [
+      "display",
+      "localModel"
+    ]
+  },
+  {
+    "operation": "sections",
+    "action": "read",
+    "scopes": [
+      "read"
+    ],
+    "callers": [
+      "view",
+      "agent"
+    ],
+    "uses": [
+      "display",
+      "localModel"
+    ]
+  },
+  {
+    "operation": "detail",
+    "action": "read",
+    "scopes": [
+      "read"
+    ],
+    "callers": [
+      "view",
+      "agent"
+    ],
+    "uses": [
+      "display",
+      "localModel"
+    ]
+  },
+  {
+    "operation": "comments",
+    "action": "read",
+    "scopes": [
+      "read"
+    ],
+    "callers": [
+      "view"
+    ],
+    "uses": [
+      "display"
+    ]
+  },
+  {
+    "operation": "create",
+    "action": "create",
+    "scopes": [
+      "read",
+      "add"
+    ],
+    "callers": [
+      "view",
+      "agent"
+    ],
+    "uses": [
+      "display",
+      "localModel"
+    ]
+  },
+  {
+    "operation": "edit",
+    "action": "update",
+    "scopes": [
+      "read",
+      "write"
+    ],
+    "callers": [
+      "view",
+      "agent"
+    ],
+    "uses": [
+      "display",
+      "localModel"
+    ]
+  },
+  {
+    "operation": "close",
+    "action": "update",
+    "scopes": [
+      "read",
+      "write"
+    ],
+    "callers": [
+      "view"
+    ],
+    "uses": [
+      "display"
+    ]
+  },
+  {
+    "operation": "reopen",
+    "action": "update",
+    "scopes": [
+      "read",
+      "write"
+    ],
+    "callers": [
+      "view"
+    ],
+    "uses": [
+      "display"
+    ]
+  },
+  {
+    "operation": "move",
+    "action": "update",
+    "scopes": [
+      "read",
+      "write"
+    ],
+    "callers": [
+      "view"
+    ],
+    "uses": [
+      "display"
+    ]
+  },
+  {
+    "operation": "comment",
+    "action": "create",
+    "scopes": [
+      "read",
+      "write"
+    ],
+    "callers": [
+      "view"
+    ],
+    "uses": [
+      "display"
+    ]
+  }
+]
