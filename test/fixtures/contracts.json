@@ -1,0 +1,1035 @@
+[
+  {
+    "connector": "todoist",
+    "operation": "tasks",
+    "input": {
+      "resource": "alpha"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "tasks",
+    "input": {
+      "resource": "alpha"
+    },
+    "caller": "agent",
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "tasks",
+    "input": {
+      "resource": "alpha"
+    },
+    "caller": "widget",
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "tasks",
+    "input": {
+      "resource": "alpha"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "tasks",
+    "input": {
+      "resource": "alpha"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "project": "Thesis",
+      "resource": "alpha",
+      "projectVersion": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "timezone": "Asia/Shanghai",
+      "asOf": "2026-12-25T10:00:00Z",
+      "next": "",
+      "items": [
+        {
+          "id": "paper",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Review citations",
+          "priority": "P1",
+          "labels": "reading",
+          "due": "2026-12-25",
+          "zone": "",
+          "rule": "every Friday",
+          "parent": "",
+          "section": "draft",
+          "done": false,
+          "updated": "2026-12-24T09:00:00Z",
+          "notes": "Check two sources."
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "tasks",
+    "input": {
+      "resource": "alpha",
+      "endpoint": "https://invalid.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "tasks",
+    "input": {
+      "resource": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "sections",
+    "input": {
+      "resource": "alpha"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "sections",
+    "input": {
+      "resource": "alpha"
+    },
+    "caller": "agent",
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "sections",
+    "input": {
+      "resource": "alpha"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "sections",
+    "input": {
+      "resource": "alpha"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "sections",
+    "input": {
+      "resource": "alpha"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "project": "Thesis",
+      "resource": "alpha",
+      "projectVersion": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "timezone": "Asia/Shanghai",
+      "asOf": "2026-12-25T10:00:00Z",
+      "next": "",
+      "items": [
+        {
+          "id": "draft",
+          "title": "Draft"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "sections",
+    "input": {
+      "resource": "alpha",
+      "endpoint": "https://invalid.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "sections",
+    "input": {
+      "resource": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "detail",
+    "input": {
+      "resource": "alpha",
+      "id": "paper"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "detail",
+    "input": {
+      "resource": "alpha",
+      "id": "paper"
+    },
+    "caller": "agent",
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "detail",
+    "input": {
+      "resource": "alpha",
+      "id": "paper"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "detail",
+    "input": {
+      "resource": "alpha",
+      "id": "paper"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "detail",
+    "input": {
+      "resource": "alpha",
+      "id": "paper"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "project": "Thesis",
+      "resource": "alpha",
+      "projectVersion": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "timezone": "Asia/Shanghai",
+      "asOf": "2026-12-25T10:00:00Z",
+      "next": "",
+      "items": [
+        {
+          "id": "paper",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Review citations",
+          "priority": "P1",
+          "labels": "reading",
+          "due": "2026-12-25",
+          "zone": "",
+          "rule": "every Friday",
+          "parent": "",
+          "section": "draft",
+          "done": false,
+          "updated": "2026-12-24T09:00:00Z",
+          "notes": "Check two sources."
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "detail",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "endpoint": "https://invalid.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "detail",
+    "input": {
+      "resource": "",
+      "id": "paper"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "comments",
+    "input": {
+      "resource": "alpha",
+      "id": "paper"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "comments",
+    "input": {
+      "resource": "alpha",
+      "id": "paper"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "comments",
+    "input": {
+      "resource": "alpha",
+      "id": "paper"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "comments",
+    "input": {
+      "resource": "alpha",
+      "id": "paper"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "comments",
+    "input": {
+      "resource": "alpha",
+      "id": "paper"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "project": "Thesis",
+      "resource": "alpha",
+      "projectVersion": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "timezone": "Asia/Shanghai",
+      "asOf": "2026-12-25T10:00:00Z",
+      "next": "",
+      "items": [
+        {
+          "id": "draft",
+          "title": "Draft",
+          "posted": "2026-12-25T10:00:00Z"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "comments",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "endpoint": "https://invalid.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "comments",
+    "input": {
+      "resource": "",
+      "id": "paper"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "create",
+    "input": {
+      "resource": "alpha",
+      "title": "Review citations",
+      "projectVersion": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "create",
+    "input": {
+      "resource": "alpha",
+      "title": "Review citations",
+      "projectVersion": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "caller": "agent",
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "create",
+    "input": {
+      "resource": "alpha",
+      "title": "Review citations",
+      "projectVersion": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "create",
+    "input": {
+      "resource": "alpha",
+      "title": "Review citations",
+      "projectVersion": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "create",
+    "input": {
+      "resource": "alpha",
+      "title": "Review citations",
+      "projectVersion": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "caller": "view",
+    "output": {
+      "status": "verified",
+      "project": "Thesis",
+      "resource": "alpha",
+      "projectVersion": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "timezone": "Asia/Shanghai",
+      "asOf": "2026-12-25T10:00:00Z",
+      "next": "",
+      "items": [
+        {
+          "id": "paper",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Review citations",
+          "priority": "P1",
+          "labels": "reading",
+          "due": "2026-12-25",
+          "zone": "",
+          "rule": "every Friday",
+          "parent": "",
+          "section": "draft",
+          "done": false,
+          "updated": "2026-12-24T09:00:00Z",
+          "notes": "Check two sources."
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "create",
+    "input": {
+      "resource": "alpha",
+      "title": "Review citations",
+      "projectVersion": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "endpoint": "https://invalid.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "create",
+    "input": {
+      "resource": "",
+      "title": "Review citations",
+      "projectVersion": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "edit",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "priority": "P2"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "edit",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "priority": "P2"
+    },
+    "caller": "agent",
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "edit",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "priority": "P2"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "edit",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "priority": "P2"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "edit",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "priority": "P2"
+    },
+    "caller": "view",
+    "output": {
+      "status": "verified",
+      "project": "Thesis",
+      "resource": "alpha",
+      "projectVersion": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "timezone": "Asia/Shanghai",
+      "asOf": "2026-12-25T10:00:00Z",
+      "next": "",
+      "items": [
+        {
+          "id": "paper",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Review citations",
+          "priority": "P1",
+          "labels": "reading",
+          "due": "2026-12-25",
+          "zone": "",
+          "rule": "every Friday",
+          "parent": "",
+          "section": "draft",
+          "done": false,
+          "updated": "2026-12-24T09:00:00Z",
+          "notes": "Check two sources."
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "edit",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "priority": "P2",
+      "endpoint": "https://invalid.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "edit",
+    "input": {
+      "resource": "",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "priority": "P2"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "close",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "close",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "close",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "close",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "close",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations"
+    },
+    "caller": "view",
+    "output": {
+      "status": "verified",
+      "project": "Thesis",
+      "resource": "alpha",
+      "projectVersion": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "timezone": "Asia/Shanghai",
+      "asOf": "2026-12-25T10:00:00Z",
+      "next": "",
+      "items": [
+        {
+          "id": "paper",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Review citations",
+          "priority": "P1",
+          "labels": "reading",
+          "due": "2026-12-25",
+          "zone": "",
+          "rule": "every Friday",
+          "parent": "",
+          "section": "draft",
+          "done": false,
+          "updated": "2026-12-24T09:00:00Z",
+          "notes": "Check two sources."
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "close",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "endpoint": "https://invalid.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "close",
+    "input": {
+      "resource": "",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "reopen",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "reopen",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "reopen",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "reopen",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "reopen",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations"
+    },
+    "caller": "view",
+    "output": {
+      "status": "verified",
+      "project": "Thesis",
+      "resource": "alpha",
+      "projectVersion": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "timezone": "Asia/Shanghai",
+      "asOf": "2026-12-25T10:00:00Z",
+      "next": "",
+      "items": [
+        {
+          "id": "paper",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Review citations",
+          "priority": "P1",
+          "labels": "reading",
+          "due": "2026-12-25",
+          "zone": "",
+          "rule": "every Friday",
+          "parent": "",
+          "section": "draft",
+          "done": false,
+          "updated": "2026-12-24T09:00:00Z",
+          "notes": "Check two sources."
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "reopen",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "endpoint": "https://invalid.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "reopen",
+    "input": {
+      "resource": "",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "move",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "destination": "beta"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "move",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "destination": "beta"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "move",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "destination": "beta"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "move",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "destination": "beta"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "move",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "destination": "beta"
+    },
+    "caller": "view",
+    "output": {
+      "status": "verified",
+      "project": "Thesis",
+      "resource": "alpha",
+      "projectVersion": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "timezone": "Asia/Shanghai",
+      "asOf": "2026-12-25T10:00:00Z",
+      "next": "",
+      "items": [
+        {
+          "id": "paper",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Review citations",
+          "priority": "P1",
+          "labels": "reading",
+          "due": "2026-12-25",
+          "zone": "",
+          "rule": "every Friday",
+          "parent": "",
+          "section": "draft",
+          "done": false,
+          "updated": "2026-12-24T09:00:00Z",
+          "notes": "Check two sources."
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "move",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "destination": "beta",
+      "endpoint": "https://invalid.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "move",
+    "input": {
+      "resource": "",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "destination": "beta"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "comment",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "message": "Done"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "comment",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "message": "Done"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "comment",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "message": "Done"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "comment",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "message": "Done"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "comment",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "message": "Done"
+    },
+    "caller": "view",
+    "output": {
+      "status": "verified",
+      "project": "Thesis",
+      "resource": "alpha",
+      "projectVersion": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "timezone": "Asia/Shanghai",
+      "asOf": "2026-12-25T10:00:00Z",
+      "next": "",
+      "items": [
+        {
+          "id": "paper",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Review citations",
+          "priority": "P1",
+          "labels": "reading",
+          "due": "2026-12-25",
+          "zone": "",
+          "rule": "every Friday",
+          "parent": "",
+          "section": "draft",
+          "done": false,
+          "updated": "2026-12-24T09:00:00Z",
+          "notes": "Check two sources."
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "todoist",
+    "operation": "comment",
+    "input": {
+      "resource": "alpha",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "message": "Done",
+      "endpoint": "https://invalid.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "todoist",
+    "operation": "comment",
+    "input": {
+      "resource": "",
+      "id": "paper",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review citations",
+      "message": "Done"
+    },
+    "caller": "view",
+    "expect": "deny"
+  }
+]
