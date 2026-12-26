@@ -16,4 +16,4 @@
 
 ### Upgrade
 
-- Requires Aides 0.8.3 with ecosystem services v2. Service access is pending approval. Check account and project grants before enabling changes.
+- Requires ecosystem services v2. Service access is pending approval. Check account and project grants before enabling changes.

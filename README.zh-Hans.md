@@ -2,7 +2,7 @@
 
 ## 概述 {#overview}
 
-在选定的 Todoist 项目中查看今天、逾期和即将到期的任务，逐项核对修改。本地版本仍需审核通过的公开客户端。生产登录与分发尚未开放。
+在选定的 Todoist 项目中查看今天、逾期和即将到期的任务，逐项核对修改。公开客户端和服务配置尚待审核，生产登录暂不可用。
 
 ## 功能 {#features}
 
@@ -38,7 +38,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更新版本，按[英文开发说明](README.md#development)配置 AIDES_COMPONENT_CLI，运行检查、语言核对、合成用例、打包和验包。测试目录中的操作表没有签名，不能作为正式授权。用独立调试宿主预览两种语言下的正常、空、错误和拒绝状态。将 AIDES_TEST_TODOIST_ARCHIVE 指向已验包的 ZIP，运行 EcoN06 和 OAuthTableTests。隔离验证安装、更新、回退、断开和移除，更新失败保留原版本。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)运行检查、语言核对、合成用例、打包和验包。测试目录中的操作表没有签名，不能作为正式授权。用独立调试宿主预览两种语言下的正常、空、错误和拒绝状态。将 AIDES_TEST_TODOIST_ARCHIVE 指向已验包的 ZIP，运行 EcoN06 和 OAuthTableTests。隔离验证安装、更新、回退、断开和移除，更新失败保留原版本。
 
 ## 贡献 {#contributing}
 
