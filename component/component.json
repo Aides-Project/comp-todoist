@@ -3,7 +3,7 @@
   "id": "todoist",
   "name": "Todoist",
   "version": "1.0.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Plan Todoist tasks by project, label and recurrence.",
   "license": "MIT",
   "keywords": [
@@ -22,7 +22,7 @@
     {
       "id": "todoist",
       "name": "Todoist",
-      "entry": "connector/todoist.json"
+      "entry": "connectors/todoist.json"
     }
   ],
   "skills": [

@@ -27,7 +27,7 @@ Each query checks up to 16 pages of 100 items. The view shows up to 40 tasks, Ch
 
 ## Requirements
 
-Aides 0.8.3 or later with ecosystem services v2 and native presentation 4, a working network and a Todoist account are required. Both workspace clients need compatible capabilities. Todoist plan, team access and rate limits apply. Aides does not buy a subscription. A [public OAuth client and approved callback](https://developer.todoist.com/api/v1/) and signed Aides service profile are required. An isolated package test does not enable sign-in.
+Aides 0.8.6 or later with ecosystem services v2 and native presentation 4, a working network and a Todoist account are required. Both workspace clients need compatible capabilities. Todoist plan, team access and rate limits apply. Aides does not buy a subscription. A [public OAuth client and approved callback](https://developer.todoist.com/api/v1/) and signed Aides service profile are required. An isolated package test does not enable sign-in.
 
 ## Permissions
 

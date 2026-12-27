@@ -3,12 +3,12 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import manifest from '../component/component.json' with { type: 'json' }
-import connector from '../component/connector/todoist.json' with { type: 'json' }
+import connector from '../component/connectors/todoist.json' with { type: 'json' }
 import actions from './fixtures/actions.json' with { type: 'json' }
 
 test('native Todoist declarations and unsigned review fixture agree', () => {
   assert.equal(manifest.id,'todoist')
-  assert.equal(manifest.minAidesVersion,'0.8.3')
+  assert.equal(manifest.minAidesVersion,'0.8.6')
   assert.deepEqual(connector.connections,[{id:'todoist',origin:'https://api.todoist.com'}])
   assert.equal(actions.length,10)
   assert.deepEqual(actions.map(row=>row.operation),connector.operations.map(op=>op.id))

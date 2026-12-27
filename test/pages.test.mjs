@@ -4,7 +4,7 @@ import page from '../component/views/agenda.json' with { type: 'json' }
 import widget from '../component/widgets/today.json' with { type: 'json' }
 import en from '../component/locales/en.json' with { type: 'json' }
 import zh from '../component/locales/zh-Hans.json' with { type: 'json' }
-import tasks from '../component/connector/todoist.json' with { type: 'json' }
+import tasks from '../component/connectors/todoist.json' with { type: 'json' }
 import preview from './fixtures/preview.json' with { type: 'json' }
 
 function controls(nodes) {
