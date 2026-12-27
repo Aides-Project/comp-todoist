@@ -1,5 +1,44 @@
 {
   "presentationVersion": 4,
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {
+        "maxRows": 1
+      },
+      "medium": {
+        "maxRows": 3
+      },
+      "large": {
+        "maxRows": 6
+      }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.today.sample.citations.title",
+          "value": "@l10n:widget.today.sample.citations.due",
+          "detail": "@l10n:widget.today.sample.citations.priority"
+        },
+        {
+          "title": "@l10n:widget.today.sample.figures.title",
+          "value": "@l10n:widget.today.sample.figures.due",
+          "detail": "@l10n:widget.today.sample.figures.priority"
+        },
+        {
+          "title": "@l10n:widget.today.sample.abstract.title",
+          "value": "@l10n:widget.today.sample.abstract.due",
+          "detail": "@l10n:widget.today.sample.abstract.priority"
+        },
+        {
+          "title": "@l10n:widget.today.sample.draft.title",
+          "value": "@l10n:widget.today.sample.draft.due",
+          "detail": "@l10n:widget.today.sample.draft.priority"
+        }
+      ]
+    }
+  },
   "title": "@l10n:widget.today.name",
   "accessibility": "@l10n:widget.today.name",
   "configuration": {

@@ -8,7 +8,7 @@ Plan work in a selected Todoist project. See overdue tasks, review upcoming dead
 
 - **Todoist projects** shows active tasks by project, today or future due date. Search titles, filter by one exact label or section ID, and open details to inspect parents, notes, comments, labels and recurrence. Use the task ID lookup for a known completed item. Clear the ID to return to the active list.
 - **New task** accepts a section ID or parent task ID. A selected task offers edits, moves to another authorized project, completion, reopening and comments. Review the destination and the values before approving. A move can expose descendants, comments and attachments to other people. Completing a regular task closes subtasks. Reopening can restore ancestors. Completing a recurring task advances its due date.
-- **Today and overdue** is an optional read-only widget for up to six tasks in one project. It shows the query time and opens the project view. Dates follow the Todoist account time zone. Fixed times retain their offset or zone. The app does not schedule a background scan.
+- **Today and overdue** is an optional read-only widget for up to six tasks in one project. It shows the query time and opens the project view. Dates follow the Todoist account time zone. Fixed times retain their offset or zone. The app does not schedule a background scan. In **Edit widgets**, compare the small, medium (default) and large sizes with fictional tasks and deadlines. Previewing works offline and never queries Todoist.
 - **Plan Todoist work** helps a permitted local model rank tasks and propose additions or edits. Aides Tasks remains separate. The component creates no mirror or index.
 
 Each query checks up to 16 pages of 100 items. The view shows up to 40 tasks, Chat up to 12 and the comment reader up to 50 comments. A partial result can mean more matches or the scan limit. Enter the next page number and reload with the same filters. Changing tasks remotely can change page order. English and Simplified Chinese are included.
@@ -38,7 +38,7 @@ Aides 0.8.6 or later with ecosystem services v2 and native presentation 4, a wor
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. The unsigned action list in test/fixtures is only for native profile review. Never add app registrations or credentials to this package.
+Use Node.js 24.12 or later. The unreleased source requires tools that support the plural `connectors/` directory and `widgetPresentation` v1. The current workflow pin predates these changes. Use a compatible local tools checkout until the reviewed update is available. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the selected checkout. For the previous source format use the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. The unsigned action list in test/fixtures is only for native profile review. Never add app registrations or credentials to this package.
 
 ~~~sh
 for step in inspect validate locales test

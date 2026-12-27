@@ -64,3 +64,27 @@ test('every visible string and option has a translation in both languages', () =
     }
   }
 })
+
+test('Today and overdue previews show overdue work first and preserve due times in all sizes', () => {
+  const {version,variants,sample}=widget.widgetPresentation
+  assert.equal(widget.size,'medium')
+  assert.equal(version,1)
+  assert.deepEqual(variants,{small:{maxRows:1},medium:{maxRows:3},large:{maxRows:6}})
+  assert.deepEqual(Object.keys(sample),['rows'])
+  for (const [locale,overdue] of [[en,'Overdue'],[zh,'已逾期']]) {
+    const rows=sample.rows.map(row=>{
+      assert.deepEqual(Object.keys(row).sort(),['detail','title','value'])
+      return Object.fromEntries(Object.entries(row).map(([field,key])=>{
+        assert.match(key,/^@l10n:widget\.today\.sample\./)
+        const text=locale[key.slice(6)]
+        assert.ok(text)
+        assert.doesNotMatch(text,/\$|:\/\/|[{}<>]/)
+        return [field,text]
+      }))
+    })
+    assert.equal(rows[0].value,overdue)
+    assert.equal(new Set(rows.map(row=>row.title)).size,rows.length)
+    assert.deepEqual(rows.slice(1).map(row=>row.value.slice(-5)),['10:30','14:00','17:00'])
+    assert.ok(rows.every(row=>/^P[1-4]$/.test(row.detail)))
+  }
+})

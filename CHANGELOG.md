@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- Preview Today and overdue in three sizes using fictional tasks, deadlines and priorities. No Todoist connection is needed for the preview.
+
+### Upgrade
+
+- Requires Aides 0.8.6 or later on both ends. The new connector path keeps the existing project permissions.
+
 ## 1.0.0
 
 ### Added
